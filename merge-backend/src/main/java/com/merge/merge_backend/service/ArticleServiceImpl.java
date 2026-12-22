@@ -50,7 +50,7 @@ public class ArticleServiceImpl implements ArticleService {
 
     private List<Article> filterByKeyword(String keyword) {
         if (keyword != null && !keyword.isEmpty()) {
-            return articleRepository.findByTitleContainingIgnoreCaseOrRenderedBodyContainingIgnoreCaseAndDeleteFlgFalse(keyword, keyword);
+            return articleRepository.findByDeleteFlgFalseAndTitleContainingIgnoreCaseOrDeleteFlgFalseAndRenderedBodyContainingIgnoreCase(keyword, keyword);
         }
         return articleRepository.findByDeleteFlgFalse();
     }

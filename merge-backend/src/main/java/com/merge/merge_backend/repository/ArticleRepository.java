@@ -12,5 +12,6 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
     List<Article> findByDeleteFlgFalse();
     Article findByUrl(String url);
     List<Article> findByTitleContainingIgnoreCaseAndDeleteFlgFalse(String keyword);
-    List<Article> findByTitleContainingIgnoreCaseOrRenderedBodyContainingIgnoreCaseAndDeleteFlgFalse(String keyword, String body);
+    // AndはOrより先に結合されるため、DeleteFlgFalseはOrの両側に必要
+    List<Article> findByDeleteFlgFalseAndTitleContainingIgnoreCaseOrDeleteFlgFalseAndRenderedBodyContainingIgnoreCase(String title, String body);
 }
