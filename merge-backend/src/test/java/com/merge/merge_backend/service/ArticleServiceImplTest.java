@@ -68,7 +68,7 @@ class ArticleServiceImplTest {
         Article a = article(1L, "Java Spring", LocalDateTime.now());
         // モック化
         when(articleRepository
-                .findByTitleContainingIgnoreCaseOrRenderedBodyContainingIgnoreCaseAndDeleteFlgFalse(
+                .findByDeleteFlgFalseAndTitleContainingIgnoreCaseOrDeleteFlgFalseAndRenderedBodyContainingIgnoreCase(
                         "spring", "spring"))
                 .thenReturn(new ArrayList<>(List.of(a)));
 
